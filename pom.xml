@@ -93,7 +93,7 @@
     <asciidoctor-maven-plugin.version>3.2.0</asciidoctor-maven-plugin.version>
     <asciidoctorj-pdf.version>2.3.28</asciidoctorj-pdf.version>
     <assertj.version>3.27.7</assertj.version>
-    <central-publishing-maven-plugin.version>0.11.0</central-publishing-maven-plugin.version>
+    <central-publishing-maven-plugin.version>0.12.0</central-publishing-maven-plugin.version>
     <changelog-start-date/>
     <changelog-end-date/>
     <debugger.configuration>-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=5005</debugger.configuration>
