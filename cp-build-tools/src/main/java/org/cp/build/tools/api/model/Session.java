@@ -41,7 +41,7 @@ public class Session {
   private volatile Project project;
 
   @PostConstruct
-  public void onInitialization() {
+  void onInitialization() {
     getLogger().info("User is [{}]", getUsername());
     getLogger().info("Current working directory is [{}]", getWorkingDirectory());
   }
