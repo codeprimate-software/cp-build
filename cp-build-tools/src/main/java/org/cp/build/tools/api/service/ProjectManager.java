@@ -90,7 +90,7 @@ public class ProjectManager implements Iterable<Project> {
    * Sets up the current {@link Project} using the {@link File current working directory}.
    */
   @PostConstruct
-  public void onInitialization() {
+  void onInitialization() {
     activateProjectInWorkingDirectory();
     loadRecentProjects();
   }
@@ -165,7 +165,7 @@ public class ProjectManager implements Iterable<Project> {
    * to a {@link Properties} {@link File} on application shutdown.
    */
   @PreDestroy
-  public void onShutdown() {
+  void onShutdown() {
     saveRecentProjects();
   }
 
