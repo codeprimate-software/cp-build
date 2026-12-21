@@ -1,0 +1,18 @@
+# Dependency declarations
+
+[versions]
+jetbrains-kotlin-version = "2.4.21"
+spring-boot-version = "4.2.1"
+spring-dependency-management-plugin-version = "1.1.7"
+
+[plugins]
+spring-boot-gradle-plugin = { id = "org.springframework.boot", version.ref = "spring-boot-version"}
+spring-dependency-management-plugin = { id = "io.spring.dependency-management", version.ref = "spring-dependency-management-plugin-version" }
+
+[libraries]
+jetbrains-kotlin-spring-plugin = { module = "org.jetbrains.kotlin.plugin.spring:org.jetbrains.kotlin.plugin.spring.gradle.plugin", version.ref = "jetbrains-kotlin-version" }
+spring-boot-gradle-plugin = { module = "org.springframework.boot:spring-boot-gradle-plugin", version.ref = "spring-boot-version"}
+spring-boot-starter-test = { module = "org.springframework.boot:spring-boot-starter-test" }
+spring-dependency-management-plugin = { module = "io.spring.gradle:dependency-management-plugin", version.ref = "spring-dependency-management-plugin-version" }
+
+[bundles]

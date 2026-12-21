@@ -3,5 +3,7 @@
 *.iws
 *.log
 *.flattened-pom.xml
+.gradle/
+.idea/
 #build/
 target/
