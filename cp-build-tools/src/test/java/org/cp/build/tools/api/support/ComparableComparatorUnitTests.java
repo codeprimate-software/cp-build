@@ -37,7 +37,7 @@ public class ComparableComparatorUnitTests {
 
   @Test
   @SuppressWarnings("all")
-  public void compareToSameComparableObject() {
+  void compareToSameComparableObject() {
 
     Integer ONE = 1;
 
@@ -46,22 +46,22 @@ public class ComparableComparatorUnitTests {
   }
 
   @Test
-  public void compareWithNullFirstArgument() {
+  void compareWithNullFirstArgument() {
     assertThat(ComparableComparator.INSTANCE.compare(null, "test")).isGreaterThan(0);
   }
 
   @Test
-  public void compareWithNullSecondArgument() {
+  void compareWithNullSecondArgument() {
     assertThat(ComparableComparator.INSTANCE.compare("test", null)).isLessThan(0);
   }
 
   @Test
-  public void compareWithEqualObjects() {
+  void compareWithEqualObjects() {
     assertThat(ComparableComparator.INSTANCE.compare(User.as("Jon Doe"), User.as("Jon Doe"))).isZero();
   }
 
   @Test
-  public void compareWithUnequalObjects() {
+  void compareWithUnequalObjects() {
 
     User janeDoe = User.as("Jane Doe");
     User jonDoe = User.as("Jon Doe");

@@ -33,7 +33,7 @@ import org.junit.jupiter.api.Test;
 public class ProjectVersionUnitTests {
 
   @Test
-  public void compareToIsCorrect() {
+  void compareToIsCorrect() {
 
     Project.Version oneZeroZeroRelease = Project.Version.of(1, 0, 0);
     Project.Version oneZeroZeroMilestoneOne = Project.Version.of(1, 0, 0).withQualifier("M1");

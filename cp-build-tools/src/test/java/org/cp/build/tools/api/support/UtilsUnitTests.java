@@ -47,7 +47,7 @@ import org.junit.jupiter.api.Test;
 public class UtilsUnitTests {
 
   @Test
-  public void atEpochIsCorrect() {
+  void atEpochIsCorrect() {
 
     LocalDateTime epoch = Utils.atEpoch();
 
@@ -63,7 +63,7 @@ public class UtilsUnitTests {
 
   @Test
   @SuppressWarnings("unchecked")
-  public void getReturnsNonNullValue() {
+  void getReturnsNonNullValue() {
 
     Supplier<Object> mockSupplier = mock(Supplier.class);
 
@@ -74,7 +74,7 @@ public class UtilsUnitTests {
 
   @Test
   @SuppressWarnings("unchecked")
-  public void getReturnsSuppliedValue() {
+  void getReturnsSuppliedValue() {
 
     Supplier<Object> mockSupplier = mock(Supplier.class);
 
@@ -88,7 +88,7 @@ public class UtilsUnitTests {
 
   @Test
   @SuppressWarnings("unchecked")
-  public void getIntReturnsInt() {
+  void getIntReturnsInt() {
 
     Supplier<Integer> mockSupplier = mock(Supplier.class);
 
@@ -101,7 +101,7 @@ public class UtilsUnitTests {
 
   @Test
   @SuppressWarnings("unchecked")
-  public void getIntReturnsSuppliedInt() {
+  void getIntReturnsSuppliedInt() {
 
     Supplier<Integer> mockSupplier = mock(Supplier.class);
 
@@ -115,7 +115,7 @@ public class UtilsUnitTests {
 
   @Test
   @SuppressWarnings("unchecked")
-  public void getStringReturnsString() {
+  void getStringReturnsString() {
 
     Supplier<String> mockSupplier = mock(Supplier.class);
 
@@ -126,7 +126,7 @@ public class UtilsUnitTests {
 
   @Test
   @SuppressWarnings("unchecked")
-  public void getStringReturnsSuppliedString() {
+  void getStringReturnsSuppliedString() {
 
     Supplier<String> mockSupplier = mock(Supplier.class);
 
@@ -139,7 +139,7 @@ public class UtilsUnitTests {
   }
 
   @Test
-  public void getSpacesIsCorrect() {
+  void getSpacesIsCorrect() {
 
     for (int length = 0; length < 101; length++) {
       assertThat(Utils.getSpaces(length)).hasSize(length);
@@ -147,7 +147,7 @@ public class UtilsUnitTests {
   }
 
   @Test
-  public void invertIsCorrect() {
+  void invertIsCorrect() {
 
     assertThat(Utils.negate(1)).isLessThan(0);
     assertThat(Utils.negate(-1)).isGreaterThan(0);
@@ -155,7 +155,7 @@ public class UtilsUnitTests {
   }
 
   @Test
-  public void isStringSetReturnsTrue() {
+  void isStringSetReturnsTrue() {
 
     assertThat(Utils.isSet("test")).isTrue();
     assertThat(Utils.isSet("", "test")).isTrue();
@@ -164,7 +164,7 @@ public class UtilsUnitTests {
   }
 
   @Test
-  public void isStringSetReturnsFalse() {
+  void isStringSetReturnsFalse() {
 
     assertThat(Utils.isSet((String) null)).isFalse();
     assertThat(Utils.isSet(null, "")).isFalse();
@@ -172,7 +172,7 @@ public class UtilsUnitTests {
   }
 
   @Test
-  public void isStringNotSetSetReturnsFalse() {
+  void isStringNotSetSetReturnsFalse() {
 
     assertThat(Utils.isNotSet("test")).isFalse();
     assertThat(Utils.isNotSet("", "test")).isFalse();
@@ -181,7 +181,7 @@ public class UtilsUnitTests {
   }
 
   @Test
-  public void isStringNotSetReturnsTrue() {
+  void isStringNotSetReturnsTrue() {
 
     assertThat(Utils.isNotSet((String) null)).isTrue();
     assertThat(Utils.isNotSet(null, "")).isTrue();
@@ -189,27 +189,27 @@ public class UtilsUnitTests {
   }
 
   @Test
-  public void newLine() {
+  void newLine() {
     assertThat(Utils.newLine()).isEqualTo("\n");
   }
 
   @Test
-  public void newLineAfter() {
+  void newLineAfter() {
     assertThat(Utils.newLineAfter("test")).isEqualTo("test\n");
   }
 
   @Test
-  public void newLineBefore() {
+  void newLineBefore() {
     assertThat(Utils.newLineBefore("test")).isEqualTo("\ntest");
   }
 
   @Test
-  public void newLineBeforeAfter() {
+  void newLineBeforeAfter() {
     assertThat(Utils.newLineBeforeAfter("test")).isEqualTo("\ntest\n");
   }
 
   @Test
-  public void nullSafeIsDirectoryWithDirectory() {
+  void nullSafeIsDirectoryWithDirectory() {
 
     File mockDirectory = mock(File.class);
 
@@ -222,7 +222,7 @@ public class UtilsUnitTests {
   }
 
   @Test
-  public void nullSafeIsDirectoryWithFile() {
+  void nullSafeIsDirectoryWithFile() {
 
     File mockDirectory = mock(File.class);
 
@@ -235,17 +235,17 @@ public class UtilsUnitTests {
   }
 
   @Test
-  public void nullSafeIsDirectoryWithNull() {
+  void nullSafeIsDirectoryWithNull() {
     assertThat(Utils.nullSafeIsDirectory("/path/to//directory")).isFalse();
   }
 
   @Test
-  public void nullSafeIsDirectoryWithObject() {
+  void nullSafeIsDirectoryWithObject() {
     assertThat(Utils.nullSafeIsDirectory("/path/to//directory")).isFalse();
   }
 
   @Test
-  public void nullSafeIsFileWithFile() {
+  void nullSafeIsFileWithFile() {
 
     File mockFile = mock(File.class);
 
@@ -258,7 +258,7 @@ public class UtilsUnitTests {
   }
 
   @Test
-  public void nullSafeIsFileWithNonFile() {
+  void nullSafeIsFileWithNonFile() {
 
     File mockFile = mock(File.class);
 
@@ -271,17 +271,17 @@ public class UtilsUnitTests {
   }
 
   @Test
-  public void nullSafeIsFileWithNull() {
+  void nullSafeIsFileWithNull() {
     assertThat(Utils.nullSafeIsFile(null)).isFalse();
   }
 
   @Test
-  public void nullSafeIsFileWithObject() {
+  void nullSafeIsFileWithObject() {
     assertThat(Utils.nullSafeIsFile(new Object())).isFalse();
   }
 
   @Test
-  public void nullSafeFileArrayWithFileArray() {
+  void nullSafeFileArrayWithFileArray() {
 
     File[] array = new File[0];
 
@@ -289,12 +289,12 @@ public class UtilsUnitTests {
   }
 
   @Test
-  public void nullSafeFileArrayWithNullFileArray() {
+  void nullSafeFileArrayWithNullFileArray() {
     assertThat(Utils.nullSafeFileArray(null)).isNotNull().isEmpty();
   }
 
   @Test
-  public void nullSafeIterableWithIterable() {
+  void nullSafeIterableWithIterable() {
 
     Iterable<?> mockIterable = mock(Iterable.class);
 
@@ -304,12 +304,12 @@ public class UtilsUnitTests {
   }
 
   @Test
-  public void nullSafeIterableWithNullIterable() {
+  void nullSafeIterableWithNullIterable() {
     assertThat(Utils.nullSafeIterable(null)).isNotNull().isEmpty();
   }
 
   @Test
-  public void nullSafeMatchingPredicateWithPredicate() {
+  void nullSafeMatchingPredicateWithPredicate() {
 
     Predicate<?> mockPredicate = mock(Predicate.class);
 
@@ -319,7 +319,7 @@ public class UtilsUnitTests {
   }
 
   @Test
-  public void nullSafeMatchingPredicateWithNullPredicate() {
+  void nullSafeMatchingPredicateWithNullPredicate() {
 
     Predicate<Object> predicate = Utils.nullSafeMatchingPredicate(null);
 
@@ -328,7 +328,7 @@ public class UtilsUnitTests {
   }
 
   @Test
-  public void nullSafeNonMatchingPredicateWithPredicate() {
+  void nullSafeNonMatchingPredicateWithPredicate() {
 
     Predicate<?> mockPredicate = mock(Predicate.class);
 
@@ -338,7 +338,7 @@ public class UtilsUnitTests {
   }
 
   @Test
-  public void nullSafeNonMatchingPredicateWithNullPredicate() {
+  void nullSafeNonMatchingPredicateWithNullPredicate() {
 
     Predicate<Object> predicate = Utils.nullSafeNonMatchingPredicate(null);
 
@@ -347,27 +347,27 @@ public class UtilsUnitTests {
   }
 
   @Test
-  public void nullSafeFormatStringWithNonNullStringDoesNotAlterString() {
+  void nullSafeFormatStringWithNonNullStringDoesNotAlterString() {
     assertThat(Utils.nullSafeFormatString("test", 4)).isEqualTo("test");
   }
 
   @Test
-  public void nullSafeFormatStringWithNonNullStringPadsString() {
+  void nullSafeFormatStringWithNonNullStringPadsString() {
     assertThat(Utils.nullSafeFormatString("test", 10)).isEqualTo("test      ");
   }
 
   @Test
-  public void nullSafeFormatStringWithNonNullStringTruncatesString() {
+  void nullSafeFormatStringWithNonNullStringTruncatesString() {
     assertThat(Utils.nullSafeFormatString("testing", 4)).isEqualTo("test");
   }
 
   @Test
-  public void nullSafeFormatStringWithNullString() {
+  void nullSafeFormatStringWithNullString() {
     assertThat(Utils.nullSafeFormatString(null, 2)).isEqualTo("  ");
   }
 
   @Test
-  public void nullSafeToStringWithNonNullObject() {
+  void nullSafeToStringWithNonNullObject() {
 
     assertThat(Utils.nullSafeToString("test")).isEqualTo("test");
     assertThat(Utils.nullSafeToString(" mock  ")).isEqualTo(" mock  ");
@@ -377,12 +377,12 @@ public class UtilsUnitTests {
   }
 
   @Test
-  public void nullSafeToStringWithNullObject() {
+  void nullSafeToStringWithNullObject() {
     assertThat(Utils.nullSafeToString(null)).isEqualTo(Utils.EMPTY_STRING);
   }
 
   @Test
-  public void nullSafeTrimmedStringWithNonNullStrings() {
+  void nullSafeTrimmedStringWithNonNullStrings() {
 
     assertThat(Utils.nullSafeTrimmedString("test")).isEqualTo("test");
     assertThat(Utils.nullSafeTrimmedString("  test")).isEqualTo("test");
@@ -392,18 +392,18 @@ public class UtilsUnitTests {
   }
 
   @Test
-  public void nullSafeTrimmedStringWithNullString() {
+  void nullSafeTrimmedStringWithNullString() {
     assertThat(Utils.nullSafeTrimmedString(null)).isNotNull().isEmpty();
   }
 
   @Test
-  public void requireObjectWithNonNullObject() {
+  void requireObjectWithNonNullObject() {
     assertThat(Utils.requireObject("test", "Object is required")).isEqualTo("test");
   }
 
   @Test
   @SuppressWarnings("all")
-  public void requireObjectWithNullObject() {
+  void requireObjectWithNullObject() {
 
     assertThatIllegalArgumentException()
       .isThrownBy(() -> Utils.requireObject(null, "Object is %s", "required"))
@@ -412,13 +412,13 @@ public class UtilsUnitTests {
   }
 
   @Test
-  public void requireStateWithState() {
+  void requireStateWithState() {
     assertThat(Utils.requireState("test", "No State")).isEqualTo("test");
   }
 
   @Test
   @SuppressWarnings("all")
-  public void requireSateWithNoState() {
+  void requireSateWithNoState() {
 
     assertThatIllegalStateException()
       .isThrownBy(() -> Utils.requireState(null, "%s state present", "No"))
@@ -427,7 +427,7 @@ public class UtilsUnitTests {
   }
 
   @Test
-  public void streamIterable() {
+  void streamIterable() {
 
     Iterable<?> mockIterable = mock(Iterable.class);
 
@@ -445,7 +445,7 @@ public class UtilsUnitTests {
   }
 
   @Test
-  public void streamNullIterable() {
+  void streamNullIterable() {
 
     Stream<?> stream = Utils.stream(null);
 
@@ -454,7 +454,7 @@ public class UtilsUnitTests {
   }
 
   @Test
-  public void toSupplierWithValue() {
+  void toSupplierWithValue() {
 
     assertThat(Utils.toSupplier("test")).isNotNull()
       .extracting(Supplier::get)
@@ -462,7 +462,7 @@ public class UtilsUnitTests {
   }
 
   @Test
-  public void toSupplierWithNullValue() {
+  void toSupplierWithNullValue() {
 
     assertThat(Utils.toSupplier(null)).isNotNull()
       .extracting(Supplier::get)
