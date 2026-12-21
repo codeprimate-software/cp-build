@@ -101,7 +101,7 @@
     <gatling.version>3.17.0</gatling.version>
     <gatling-maven-plugin.version>4.23.0</gatling-maven-plugin.version>
     <gpg.keyname>Codeprimate Software</gpg.keyname>
-    <jacoco-maven-plugin.version>0.8.15</jacoco-maven-plugin.version>
+    <jacoco-maven-plugin.version>0.8.16</jacoco-maven-plugin.version>
     <java.version>17</java.version>
     <java-next.version>18</java-next.version>
     <java-module-name/>
