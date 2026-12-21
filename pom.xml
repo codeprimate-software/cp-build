@@ -136,7 +136,7 @@
     <spotbugs-maven-plugin.version>4.10.5.0</spotbugs-maven-plugin.version>
     <testcontainers.version>1.21.4</testcontainers.version>
     <versions-maven-plugin.version>2.26.0</versions-maven-plugin.version>
-    <revision>2.2.0-SNAPSHOT</revision>
+    <revision>2.2.0</revision>
   </properties>
 
   <dependencyManagement>
