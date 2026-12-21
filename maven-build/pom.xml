@@ -111,7 +111,7 @@
     <gatling-maven-plugin.version>4.23.0</gatling-maven-plugin.version>
     <java-module-name/>
     <java-compiler-debug>true</java-compiler-debug>
-    <jacoco-maven-plugin.version>0.8.15</jacoco-maven-plugin.version>
+    <jacoco-maven-plugin.version>0.8.16</jacoco-maven-plugin.version>
     <jmeter-maven-plugin.version>3.8.0</jmeter-maven-plugin.version>
     <jmh.version>1.37</jmh.version>
     <junit.version>4.13.2</junit.version>
