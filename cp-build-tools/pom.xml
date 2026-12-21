@@ -8,7 +8,7 @@
   <parent>
     <groupId>org.codeprimate.build</groupId>
     <artifactId>maven-build</artifactId>
-    <version>2.1.1-SNAPSHOT</version>
+    <version>${revision}</version>
   </parent>
 
   <artifactId>build-tools</artifactId>
