@@ -1,5 +1,5 @@
 plugins {
-    `base`
+    base
 }
 
 description = "Root project for Codeprimate Build Gradle Plugins"
