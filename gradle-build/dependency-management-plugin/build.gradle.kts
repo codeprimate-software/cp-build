@@ -1,0 +1,32 @@
+plugins {
+    kotlin("jvm")
+    id("maven-publish")
+    id("java-gradle-plugin")
+    alias(libs.plugins.spring.boot.gradle.plugin) apply false
+}
+
+description = "Codeprimate Dependency Management Plugin"
+
+dependencies {
+    api(platform(org.springframework.boot.gradle.plugin.SpringBootPlugin.BOM_COORDINATES))
+    implementation(project(":plugins-core"))
+    implementation(gradleApi())
+    implementation(libs.spring.boot.gradle.plugin)
+    implementation(libs.spring.dependency.management.plugin)
+    testImplementation(libs.spring.boot.starter.test)
+}
+
+gradlePlugin {
+    plugins {
+        create("dependencyManagementPlugin") {
+            id = "org.codeprimate.dependency-management-plugin"
+            displayName = "Codeprimate DependencyManagementPlugin"
+            description = "Codeprimate Dependency Management Plugin"
+            implementationClass = "org.codeprimate.build.gradle.plugin.DependencyManagementPlugin"
+        }
+    }
+}
+
+tasks.test {
+    useJUnitPlatform()
+}
