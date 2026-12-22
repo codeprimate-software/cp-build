@@ -99,6 +99,7 @@
 
   <modules>
     <module>cp-build-tools</module>
+    <module>gradle-build</module>
     <module>maven-build</module>
     <module>starters</module>
   </modules>

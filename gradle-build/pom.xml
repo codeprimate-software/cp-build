@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+  <modelVersion>4.0.0</modelVersion>
+
+  <parent>
+    <groupId>org.codeprimate.build</groupId>
+    <artifactId>build-parent</artifactId>
+    <version>${revision}</version>
+  </parent>
+
+  <artifactId>gradle-build</artifactId>
+  <packaging>pom</packaging>
+
+  <name>Coderpimate Gradle Build</name>
+  <description>
+    Codeprimate Gradle Build is a Gradle project containing Gradle Plugins used to build Codeprimate software.
+  </description>
+  <url>https://github.com/codeprimate-software/cp-build/gradle-build</url>
+
+  <properties>
+    <exec-maven-plugin.version>3.8.0</exec-maven-plugin.version>
+  </properties>
+
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.codehaus.mojo</groupId>
+        <artifactId>exec-maven-plugin</artifactId>
+        <version>${exec-maven-plugin.version}</version>
+        <executions>
+          <execution>
+            <id>run-gradle-build</id>
+            <goals>
+              <goal>exec</goal>
+            </goals>
+            <phase>compile</phase>
+            <configuration>
+              <workingDirectory>${project.basedir}</workingDirectory>
+              <executable>./gradlew</executable>
+              <arguments>
+                <argument>--no-daemon</argument>
+                <argument>--no-build-cache</argument>
+                <argument>-Pversion=${project.version}</argument>
+                <argument>build</argument>
+              </arguments>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+    </plugins>
+  </build>
+
+</project>
