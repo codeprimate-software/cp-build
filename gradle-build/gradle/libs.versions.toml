@@ -2,6 +2,7 @@
 
 [versions]
 detekt-plugin-version = "2.0.0-alpha.7"
+dokka-plugin-version = "2.3.1"
 google-ksp-plugin-version = "2.3.16"
 jetbrains-kotlin-version = "2.4.21"
 shadow-plugin-version = "9.6.1"
@@ -15,6 +16,8 @@ spring-dependency-management-plugin = { id = "io.spring.dependency-management", 
 
 [libraries]
 detekt-gradle-plugin = { module = "dev.detekt:dev.detekt.gradle.plugin", version.ref = "detekt-plugin-version" }
+dokka-gradle-plugin = { module = "org.jetbrains.dokka:org.jetbrains.dokka.gradle.plugin", version.ref = "dokka-plugin-version" }
+dokka-javadoc-gradle-plugin = { module = "org.jetbrains.dokka-javadoc:org.jetbrains.dokka-javadoc.gradle.plugin", version.ref = "dokka-plugin-version" }
 google-ksp-gradle-plugin = { module = "com.google.devtools.ksp:com.google.devtools.ksp.gradle.plugin", version.ref = "google-ksp-plugin-version" }
 jetbrains-kotlin-gradle-plugin = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin", version.ref = "jetbrains-kotlin-version" }
 jetbrains-kotlin-spring-gradle-plugin = { module = "org.jetbrains.kotlin.plugin.spring:org.jetbrains.kotlin.plugin.spring.gradle.plugin", version.ref = "jetbrains-kotlin-version" }
