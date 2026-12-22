@@ -4,6 +4,7 @@
 detekt-plugin-version = "2.0.0-alpha.7"
 google-ksp-plugin-version = "2.3.16"
 jetbrains-kotlin-version = "2.4.21"
+shadow-plugin-version = "9.6.1"
 spotless-plugin-version = "8.12.0"
 spring-boot-version = "4.2.1"
 spring-dependency-management-plugin-version = "1.1.7"
@@ -17,6 +18,7 @@ detekt-gradle-plugin = { module = "dev.detekt:dev.detekt.gradle.plugin", version
 google-ksp-gradle-plugin = { module = "com.google.devtools.ksp:com.google.devtools.ksp.gradle.plugin", version.ref = "google-ksp-plugin-version" }
 jetbrains-kotlin-gradle-plugin = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin", version.ref = "jetbrains-kotlin-version" }
 jetbrains-kotlin-spring-gradle-plugin = { module = "org.jetbrains.kotlin.plugin.spring:org.jetbrains.kotlin.plugin.spring.gradle.plugin", version.ref = "jetbrains-kotlin-version" }
+shadow-gradle-plugin = { module = "com.gradleup.shadow:com.gradleup.shadow.gradle.plugin", version.ref = "shadow-plugin-version" }
 spotless-gradle-plugin = { module = "com.diffplug.spotless:com.diffplug.spotless.gradle.plugin", version.ref = "spotless-plugin-version" }
 spring-boot-gradle-plugin = { module = "org.springframework.boot:spring-boot-gradle-plugin", version.ref = "spring-boot-version" }
 spring-boot-starter-test = { module = "org.springframework.boot:spring-boot-starter-test" }
