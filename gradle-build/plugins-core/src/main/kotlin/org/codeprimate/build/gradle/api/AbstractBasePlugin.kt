@@ -30,6 +30,11 @@ import org.gradle.api.Project
 @Suppress("unused")
 abstract class AbstractBasePlugin : Plugin<Project> {
 
+    companion object {
+        const val JVM_TOOLCHAIN_VERSION_PROPERTY = "jvm-toolchain-version"
+        const val KOTLIN_VERSION_PROPERTY = "kotlin.version"
+    }
+
     fun applyPluginMaybe(project: Project, pluginType: KClass<out Plugin<Project>>) {
         if (not(project.plugins.hasPlugin(pluginType.java))) {
             project.pluginManager.apply(pluginType.java)
@@ -41,6 +46,10 @@ abstract class AbstractBasePlugin : Plugin<Project> {
         if (not(pluginManager.hasPlugin(pluginId))) {
             pluginManager.apply(pluginId)
         }
+    }
+
+    internal fun getJvmToolchainVersion(project: Project): String {
+        return project.requireProperty(JVM_TOOLCHAIN_VERSION_PROPERTY)
     }
 
     internal fun not(value: Boolean): Boolean = !value
