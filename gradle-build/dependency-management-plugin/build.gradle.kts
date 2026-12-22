@@ -17,12 +17,15 @@ dependencies {
 }
 
 gradlePlugin {
+    website.set("https://github.com/codeprimate-software/cp-build")
+    vcsUrl.set("https://github.com/codeprimate-software/cp-build.git")
     plugins {
         create("dependencyManagementPlugin") {
             id = "org.codeprimate.dependency-management-plugin"
             displayName = "Codeprimate DependencyManagementPlugin"
             description = "Codeprimate Dependency Management Plugin"
             implementationClass = "org.codeprimate.build.gradle.plugin.DependencyManagementPlugin"
+            tags = listOf("codeprimate", "dependency-management")
         }
     }
 }
