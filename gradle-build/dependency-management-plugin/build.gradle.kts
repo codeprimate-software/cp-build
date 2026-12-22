@@ -1,7 +1,8 @@
 plugins {
     kotlin("jvm")
-    id("maven-publish")
+    // id("maven-publish")
     id("java-gradle-plugin")
+    id("publishing-conventions")
     alias(libs.plugins.spring.boot.gradle.plugin) apply false
 }
 
