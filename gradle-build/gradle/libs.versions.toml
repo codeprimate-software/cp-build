@@ -4,6 +4,7 @@
 detekt-plugin-version = "2.0.0-alpha.7"
 dokka-plugin-version = "2.3.1"
 google-ksp-plugin-version = "2.3.16"
+gradle-publish-plugin-version = "2.2.1"
 jetbrains-kotlin-version = "2.4.21"
 maven-publish-plugin-version = "0.37.0"
 semver-version = "2.1.0"
@@ -21,6 +22,7 @@ detekt-gradle-plugin = { module = "dev.detekt:dev.detekt.gradle.plugin", version
 dokka-gradle-plugin = { module = "org.jetbrains.dokka:org.jetbrains.dokka.gradle.plugin", version.ref = "dokka-plugin-version" }
 dokka-javadoc-gradle-plugin = { module = "org.jetbrains.dokka-javadoc:org.jetbrains.dokka-javadoc.gradle.plugin", version.ref = "dokka-plugin-version" }
 google-ksp-gradle-plugin = { module = "com.google.devtools.ksp:com.google.devtools.ksp.gradle.plugin", version.ref = "google-ksp-plugin-version" }
+gradle-publish-plugin = { module = "com.gradle.plugin-publish:com.gradle.plugin-publish.gradle.plugin", version.ref = "gradle-publish-plugin-version" }
 jetbrains-kotlin-gradle-plugin = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin", version.ref = "jetbrains-kotlin-version" }
 jetbrains-kotlin-spring-gradle-plugin = { module = "org.jetbrains.kotlin.plugin.spring:org.jetbrains.kotlin.plugin.spring.gradle.plugin", version.ref = "jetbrains-kotlin-version" }
 maven-publish-plugin = { module = "com.vanniktech.maven.publish:com.vanniktech.maven.publish.gradle.plugin", version.ref = "maven-publish-plugin-version" }
