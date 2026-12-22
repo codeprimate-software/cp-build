@@ -47,6 +47,7 @@ signing {
 tasks.shadowJar {
     archiveClassifier.set("")
     configurations = listOf(internalModule)
+    duplicatesStrategy = DuplicatesStrategy.WARN
 }
 
 fun isReleaseVersion(version: SemVer): Boolean {
