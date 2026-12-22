@@ -4,6 +4,7 @@ plugins {
     java
     signing
     id("maven-publish")
+    id("com.gradle.plugin-publish")
     id("com.gradleup.shadow")
     id("org.jetbrains.dokka")
     id("org.jetbrains.dokka-javadoc")
@@ -44,6 +45,7 @@ signing {
 }
 
 tasks.shadowJar {
+    archiveClassifier.set("")
     configurations = listOf(internalModule)
 }
 
