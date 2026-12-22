@@ -52,6 +52,10 @@ abstract class AbstractBasePlugin : Plugin<Project> {
         return project.requireProperty(JVM_TOOLCHAIN_VERSION_PROPERTY)
     }
 
+    internal fun getKotlinVersion(project: Project): String {
+        return project.requireProperty(KOTLIN_VERSION_PROPERTY)
+    }
+
     internal fun not(value: Boolean): Boolean = !value
 
 }
