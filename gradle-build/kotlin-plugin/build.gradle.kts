@@ -1,7 +1,8 @@
-plugins {
+    plugins {
     `kotlin-dsl`
-    id("maven-publish")
+    // id("maven-publish")
     id("java-gradle-plugin")
+    id("publishing-conventions")
 }
 
 description = "Codeprimate Gradle Plugin used to develop software in Kotlin."
