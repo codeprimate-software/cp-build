@@ -1,0 +1,33 @@
+[[codprimate-gradle-build]]
+= Codeprimate Gradle Build
+:version: 4.0.0-SNAPSHOT
+
+The Codeprimate Build project is the Gradle project for all Codeprimate software projects using Gradle to build and release Codeprimate software.
+
+[[codprimate-maven-build-features]]
+== Maven Build Features
+
+* Based on Java (JDK/JRE) `25`
+* Based on Kotlin `2.4.21`
+* Based on Gradle `9.9.4`
+* Dependency Management provided by Codeprimate Maven Build, Kotlin BOM, Spring Boot, Spring Cloud and Testcontainers BOM
+* Performs code analysis using Detekt and Spotless
+* Generates Project Source and Javadoc JAR files
+* Enables the use of JVM Toolchains
+* Releases Gradle Plugins to Gradle Plugin Portal (WIP)
+
+[[codprimate-maven-build-use]]
+== Use Maven Build
+
+.Using Maven Build in Project Maven POM
+====
+[source,kotlin]
+[subs="verbatim,attributes"]
+----
+plugins {
+    id("org.codeprimate.kotlin-plugin")
+}
+
+description = "My Kotlin-based JVM Gradle project"
+----
+====
