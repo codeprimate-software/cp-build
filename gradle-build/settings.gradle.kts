@@ -9,11 +9,13 @@ pluginManagement {
         mavenCentral()
     }
 
+    includeBuild("build-logic")
+
     plugins {
         kotlin("jvm") version kotlinVersion
     }
 }
 
-include("plugins-core")
+include(":plugins-core")
 include(":dependency-management-plugin")
-include("kotlin-plugin")
+include(":kotlin-plugin")
