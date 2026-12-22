@@ -3,7 +3,7 @@ plugins {
 }
 
 dependencies {
-    implementation(gradleApi())
+    api(gradleApi())
 }
 
 tasks.test {

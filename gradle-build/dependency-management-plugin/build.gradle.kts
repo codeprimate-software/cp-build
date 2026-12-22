@@ -10,7 +10,6 @@ description = "Codeprimate Dependency Management Plugin"
 dependencies {
     api(platform(org.springframework.boot.gradle.plugin.SpringBootPlugin.BOM_COORDINATES))
     implementation(project(":plugins-core"))
-    implementation(gradleApi())
     implementation(libs.spring.boot.gradle.plugin)
     implementation(libs.spring.dependency.management.plugin)
     testImplementation(libs.spring.boot.starter.test)
