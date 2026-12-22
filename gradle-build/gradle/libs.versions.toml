@@ -1,17 +1,24 @@
-# Dependency declarations
+# Codeprimate Build Gradle Plugin Dependency Declarations
 
 [versions]
+detekt-plugin-version = "2.0.0-alpha.7"
+google-ksp-plugin-version = "2.3.16"
 jetbrains-kotlin-version = "2.4.21"
+spotless-plugin-version = "8.12.0"
 spring-boot-version = "4.2.1"
 spring-dependency-management-plugin-version = "1.1.7"
 
 [plugins]
-spring-boot-gradle-plugin = { id = "org.springframework.boot", version.ref = "spring-boot-version"}
+spring-boot-gradle-plugin = { id = "org.springframework.boot", version.ref = "spring-boot-version" }
 spring-dependency-management-plugin = { id = "io.spring.dependency-management", version.ref = "spring-dependency-management-plugin-version" }
 
 [libraries]
-jetbrains-kotlin-spring-plugin = { module = "org.jetbrains.kotlin.plugin.spring:org.jetbrains.kotlin.plugin.spring.gradle.plugin", version.ref = "jetbrains-kotlin-version" }
-spring-boot-gradle-plugin = { module = "org.springframework.boot:spring-boot-gradle-plugin", version.ref = "spring-boot-version"}
+detekt-gradle-plugin = { module = "dev.detekt:dev.detekt.gradle.plugin", version.ref = "detekt-plugin-version" }
+google-ksp-gradle-plugin = { module = "com.google.devtools.ksp:com.google.devtools.ksp.gradle.plugin", version.ref = "google-ksp-plugin-version" }
+jetbrains-kotlin-gradle-plugin = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin", version.ref = "jetbrains-kotlin-version" }
+jetbrains-kotlin-spring-gradle-plugin = { module = "org.jetbrains.kotlin.plugin.spring:org.jetbrains.kotlin.plugin.spring.gradle.plugin", version.ref = "jetbrains-kotlin-version" }
+spotless-gradle-plugin = { module = "com.diffplug.spotless:com.diffplug.spotless.gradle.plugin", version.ref = "spotless-plugin-version" }
+spring-boot-gradle-plugin = { module = "org.springframework.boot:spring-boot-gradle-plugin", version.ref = "spring-boot-version" }
 spring-boot-starter-test = { module = "org.springframework.boot:spring-boot-starter-test" }
 spring-dependency-management-plugin = { module = "io.spring.gradle:dependency-management-plugin", version.ref = "spring-dependency-management-plugin-version" }
 

@@ -18,6 +18,8 @@ package org.codeprimate.build.gradle.api
 import kotlin.reflect.KClass
 import org.gradle.api.Plugin
 import org.gradle.api.Project
+import org.gradle.api.Task
+import org.gradle.api.tasks.TaskProvider
 
 /**
  * Abstract base Gradle [Plugin] encapsulating functionality common to all Codeprimate Gradle build plugins.
@@ -31,8 +33,12 @@ import org.gradle.api.Project
 abstract class AbstractBasePlugin : Plugin<Project> {
 
     companion object {
-        const val JVM_TOOLCHAIN_VERSION_PROPERTY = "jvm-toolchain-version"
+        const val HELP_GROUP = "Help"
+        const val JAVA_SOURCE_COMPATIBILITY_PROPERTY = "javaSourceCompatibility"
+        const val JAVA_TARGET_COMPATIBILITY_PROPERTY = "javaTargetCompatibility"
+        const val JVM_TOOLCHAIN_VERSION_PROPERTY = "jvm-toolchain.version"
         const val KOTLIN_VERSION_PROPERTY = "kotlin.version"
+        const val UTF_8_ENCODING = "UTF-8"
     }
 
     fun applyPluginMaybe(project: Project, pluginType: KClass<out Plugin<Project>>) {
@@ -48,14 +54,31 @@ abstract class AbstractBasePlugin : Plugin<Project> {
         }
     }
 
-    internal fun getJvmToolchainVersion(project: Project): String {
+    fun getJavaSourceCompatibility(project: Project): String? {
+        return project.getProperty(JAVA_SOURCE_COMPATIBILITY_PROPERTY)
+    }
+
+    fun getJavaTargetCompatibility(project: Project): String? {
+        return project.getProperty(JAVA_TARGET_COMPATIBILITY_PROPERTY)
+    }
+
+    fun getJvmToolchainVersion(project: Project): String {
         return project.requireProperty(JVM_TOOLCHAIN_VERSION_PROPERTY)
     }
 
-    internal fun getKotlinVersion(project: Project): String {
+    fun getKotlinVersion(project: Project): String {
         return project.requireProperty(KOTLIN_VERSION_PROPERTY)
     }
 
     internal fun not(value: Boolean): Boolean = !value
+
+    fun registerTaskMaybe(project: Project, taskName: String, taskAction: (Task) -> Unit): TaskProvider<Task> =
+        kotlin.runCatching {
+            return project.tasks.named(taskName)
+        }.getOrElse {
+            return project.tasks.register(taskName) { task ->
+                taskAction.invoke(task)
+            }
+        }
 
 }

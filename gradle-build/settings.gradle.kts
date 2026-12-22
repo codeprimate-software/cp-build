@@ -12,6 +12,6 @@ pluginManagement {
     }
 }
 
-include(":dependency-management-plugin")
-
 include("plugins-core")
+include(":dependency-management-plugin")
+include("kotlin-plugin")
