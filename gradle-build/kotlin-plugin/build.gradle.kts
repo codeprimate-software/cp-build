@@ -1,4 +1,4 @@
-    plugins {
+plugins {
     `kotlin-dsl`
     // id("maven-publish")
     id("java-gradle-plugin")
@@ -17,12 +17,15 @@ dependencies {
 }
 
 gradlePlugin {
+    website.set("https://github.com/codeprimate-software/cp-build")
+    vcsUrl.set("https://github.com/codeprimate-software/cp-build.git")
     plugins {
         create("KotlinPlugin") {
             id = "org.codeprimate.kotlin-plugin"
             description = "Codeprimate Kotlin Gradle Plugin"
             displayName = "Codeprimate Kotlin Gradle Plugin"
             implementationClass = "org.codeprimate.build.gradle.plugin.KotlinPlugin"
+            tags = listOf("codeprimate", "kotlin", "gradle")
         }
     }
 }
