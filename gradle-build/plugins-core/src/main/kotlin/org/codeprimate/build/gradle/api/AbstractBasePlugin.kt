@@ -15,6 +15,7 @@
  */
 package org.codeprimate.build.gradle.api
 
+import kotlin.reflect.KClass
 import org.gradle.api.Plugin
 import org.gradle.api.Project
 
@@ -28,6 +29,12 @@ import org.gradle.api.Project
  */
 @Suppress("unused")
 abstract class AbstractBasePlugin : Plugin<Project> {
+
+    fun applyPluginMaybe(project: Project, pluginType: KClass<out Plugin<Project>>) {
+        if (not(project.plugins.hasPlugin(pluginType.java))) {
+            project.pluginManager.apply(pluginType.java)
+        }
+    }
 
     fun applyPluginMaybe(project: Project, pluginId: String) {
         val pluginManager = project.pluginManager
