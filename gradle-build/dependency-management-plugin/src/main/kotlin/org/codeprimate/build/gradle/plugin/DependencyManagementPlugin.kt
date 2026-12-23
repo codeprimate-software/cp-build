@@ -26,6 +26,8 @@ import org.springframework.boot.gradle.plugin.SpringBootPlugin
  *
  * @author John Blum
  * @see AbstractBasePlugin
+ * @see SpringBootPlugin
+ * @see DependencyManagementExtension
  * @since 4.0.0
  */
 @Suppress("unused")
