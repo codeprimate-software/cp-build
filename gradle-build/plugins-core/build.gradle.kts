@@ -2,7 +2,7 @@ plugins {
     kotlin("jvm")
 }
 
-description = "Abstract classes, Gralde API extensions and Gradle Plugins encapsulating functionality common to all Codeprimate Gradle Plugins"
+description = "Abstract classes, Gradle API extensions and base Gradle Plugins encapsulating functionality common to all Codeprimate Build Gradle Plugins"
 
 dependencies {
     api(gradleApi())
