@@ -49,13 +49,7 @@ class KotlinPlugin : AbstractBasePlugin() {
 
     }
 
-    override fun apply(project: Project) {
-        applyPlugins(project)
-        registerTasks(project)
-        configureBuild(project)
-    }
-
-    internal fun applyPlugins(project: Project) {
+    override fun applyPlugins(project: Project) {
         applyKotlinPlugin(project)
         // applyKaptPlugin(project)
         applyKspPlugin(project)
@@ -90,6 +84,7 @@ class KotlinPlugin : AbstractBasePlugin() {
         applyPluginMaybe(project, JACOCO_PLUGIN_ID)
     }
 
+    @Suppress("UnstableApiUsage")
     private fun applyJvmTestSuitePlugin(project: Project) {
         applyPluginMaybe(project, JvmTestSuitePlugin::class)
     }
@@ -98,7 +93,7 @@ class KotlinPlugin : AbstractBasePlugin() {
         applyPluginMaybe(project, SPOTLESS_PLUGIN_ID)
     }
 
-    internal fun registerTasks(project: Project) {
+    override fun registerTasks(project: Project) {
 
         registerTaskMaybe(project, "printPlugins") { task ->
             task.description = "Print a list of all plugins applied to this project"
@@ -145,7 +140,7 @@ class KotlinPlugin : AbstractBasePlugin() {
         }
     }
 
-    internal fun configureBuild(project: Project) {
+    override fun configureBuild(project: Project) {
         configureJava(project)
         configureKotlin(project)
     }
