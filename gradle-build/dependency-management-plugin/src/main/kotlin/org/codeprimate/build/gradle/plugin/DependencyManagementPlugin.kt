@@ -49,12 +49,7 @@ class DependencyManagementPlugin : AbstractBasePlugin() {
         }
     }
 
-    override fun apply(project: Project) {
-        applyPlugins(project)
-        configureBuild(project)
-    }
-
-    internal fun applyPlugins(project: Project) {
+    override fun applyPlugins(project: Project) {
         applySpringDependencyManagementPlugin(project)
     }
 
@@ -62,7 +57,7 @@ class DependencyManagementPlugin : AbstractBasePlugin() {
         applyPluginMaybe(project, SPRING_DEPENDENCY_MANAGEMENT_PLUGIN_ID)
     }
 
-    fun configureBuild(project: Project) {
+    override fun configureBuild(project: Project) {
         configureDependencyManagement(project)
     }
 
