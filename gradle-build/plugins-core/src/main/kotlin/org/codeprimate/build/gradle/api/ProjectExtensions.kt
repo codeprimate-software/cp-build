@@ -56,6 +56,12 @@ fun Project.logLifecycle(message: String) {
     }
 }
 
+fun Project.logWarn(message: String) {
+    if (this.logger.isWarnEnabled) {
+        this.logger.warn(message)
+    }
+}
+
 fun Project.logTrace(message: String) {
     if (this.logger.isTraceEnabled) {
         this.logger.trace(message)
