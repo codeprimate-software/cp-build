@@ -127,7 +127,7 @@ class KotlinPlugin : AbstractBasePlugin() {
         val jvmToolchainVersion = getJvmToolchainVersion(project)
         val javaLanguageVersion = JavaLanguageVersion.of(jvmToolchainVersion)
         javaPluginExtension.toolchain.languageVersion.set(javaLanguageVersion)
-        project.logDebug("Using Java Toolchain version [$jvmToolchainVersion]")
+        project.logDebug("Using Java JVM Toolchain version [$jvmToolchainVersion]")
         return jvmToolchainVersion
     }
 
@@ -138,7 +138,7 @@ class KotlinPlugin : AbstractBasePlugin() {
             val jvmToolchainVersion = getJvmToolchainVersion(project)
             // val jvmToolchainVersion = configureKotlinJvmToolchain(project)
 
-            project.tasks.named("compileKotlin", KotlinJvmCompile::class.java) {
+            project.tasks.named(COMPILE_KOTLIN_TASK_NAME, KotlinJvmCompile::class.java) {
                 val jvmTarget = JvmTarget.valueOf(jvmToolchainVersion)
                 compilerOptions.jvmTarget.set(jvmTarget)
             }
