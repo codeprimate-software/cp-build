@@ -55,6 +55,35 @@ abstract class AbstractBasePlugin : Plugin<Project> {
 
     }
 
+    fun applyPluginConditionally(project: Project, pluginType: KClass<out Plugin<Project>>, propertyName: String) {
+        if (asBoolean(project.getProperty(propertyName))) {
+            applyPluginMaybe(project, pluginType)
+        }
+    }
+
+    fun applyPluginConditionally(project: Project, pluginId: String, propertyName: String) {
+        if (asBoolean(project.getProperty(propertyName))) {
+            applyPluginMaybe(project, pluginId)
+        }
+    }
+
+    fun applyPluginMaybe(project: Project, pluginType: KClass<out Plugin<Project>>) {
+        if (not(project.plugins.hasPlugin(pluginType.java))) {
+            project.pluginManager.apply(pluginType.java)
+        }
+    }
+
+    fun applyPluginMaybe(project: Project, pluginId: String) {
+        val pluginManager = project.pluginManager
+        if (not(pluginManager.hasPlugin(pluginId))) {
+            pluginManager.apply(pluginId)
+        }
+    }
+
+    open fun configureBuild(project: Project) {
+
+    }
+
     open fun registerTasks(project: Project) {
 
         registerTaskMaybe(project, "printPlugins") { task ->
@@ -102,22 +131,14 @@ abstract class AbstractBasePlugin : Plugin<Project> {
         }
     }
 
-    open fun configureBuild(project: Project) {
-
-    }
-
-    fun applyPluginMaybe(project: Project, pluginType: KClass<out Plugin<Project>>) {
-        if (not(project.plugins.hasPlugin(pluginType.java))) {
-            project.pluginManager.apply(pluginType.java)
+    fun registerTaskMaybe(project: Project, taskName: String, taskAction: (Task) -> Unit): TaskProvider<Task> =
+        kotlin.runCatching {
+            return project.tasks.named(taskName)
+        }.getOrElse {
+            return project.tasks.register(taskName) { task ->
+                taskAction.invoke(task)
+            }
         }
-    }
-
-    fun applyPluginMaybe(project: Project, pluginId: String) {
-        val pluginManager = project.pluginManager
-        if (not(pluginManager.hasPlugin(pluginId))) {
-            pluginManager.apply(pluginId)
-        }
-    }
 
     fun getJavaSourceCompatibility(project: Project): String? {
         return project.getProperty(JAVA_SOURCE_COMPATIBILITY_PROPERTY)
@@ -135,15 +156,10 @@ abstract class AbstractBasePlugin : Plugin<Project> {
         return project.requireProperty(KOTLIN_VERSION_PROPERTY)
     }
 
-    internal fun not(value: Boolean): Boolean = !value
+    internal fun asBoolean(value: Any?): Boolean {
+        return value != null && java.lang.Boolean.parseBoolean(value.toString())
+    }
 
-    fun registerTaskMaybe(project: Project, taskName: String, taskAction: (Task) -> Unit): TaskProvider<Task> =
-        kotlin.runCatching {
-            return project.tasks.named(taskName)
-        }.getOrElse {
-            return project.tasks.register(taskName) { task ->
-                taskAction.invoke(task)
-            }
-        }
+    internal fun not(value: Boolean): Boolean = !value
 
 }
