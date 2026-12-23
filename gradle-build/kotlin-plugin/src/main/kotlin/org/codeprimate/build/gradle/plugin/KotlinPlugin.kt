@@ -40,13 +40,14 @@ class KotlinPlugin : AbstractBasePlugin() {
         const val GOOGLE_KSP_PLUGIN_ID = "com.google.devtools.ksp"
         const val JACOCO_PLUGIN_ID = "jacoco"
         const val JVM_TEST_SUITE_PLUGIN_ID = "jvm-test-suite"
+        const val KAPT_ENABLED_PROPERTY = "kapt.enabled"
         const val SPOTLESS_PLUGIN_ID = "com.diffplug.spotless"
 
     }
 
     override fun applyPlugins(project: Project) {
         applyKotlinPlugin(project)
-        // applyKaptPlugin(project)
+        applyKaptPlugin(project)
         applyKspPlugin(project)
         applyDependencyManagementPlugin(project)
         applyDetektPlugin(project)
@@ -60,7 +61,7 @@ class KotlinPlugin : AbstractBasePlugin() {
     }
 
     private fun applyKaptPlugin(project: Project) {
-        applyPluginMaybe(project, JETBRAINS_KOTLIN_KAPT_PLUGIN_ID)
+        applyPluginConditionally(project, JETBRAINS_KOTLIN_KAPT_PLUGIN_ID, KAPT_ENABLED_PROPERTY)
     }
 
     private fun applyKspPlugin(project: Project) {
