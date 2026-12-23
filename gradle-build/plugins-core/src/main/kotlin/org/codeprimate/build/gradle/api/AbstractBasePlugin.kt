@@ -42,6 +42,24 @@ abstract class AbstractBasePlugin : Plugin<Project> {
         const val UTF_8_ENCODING = "UTF-8"
     }
 
+    override fun apply(project: Project) {
+        applyPlugins(project)
+        registerTasks(project)
+        configureBuild(project)
+    }
+
+    open fun applyPlugins(project: Project) {
+
+    }
+
+    open fun registerTasks(project: Project) {
+
+    }
+
+    open fun configureBuild(project: Project) {
+
+    }
+
     fun applyPluginMaybe(project: Project, pluginType: KClass<out Plugin<Project>>) {
         if (not(project.plugins.hasPlugin(pluginType.java))) {
             project.pluginManager.apply(pluginType.java)
