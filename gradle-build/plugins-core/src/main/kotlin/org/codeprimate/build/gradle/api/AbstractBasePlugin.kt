@@ -19,6 +19,9 @@ import kotlin.reflect.KClass
 import org.gradle.api.Plugin
 import org.gradle.api.Project
 import org.gradle.api.Task
+import org.gradle.api.artifacts.repositories.MavenArtifactRepository
+import org.gradle.api.publish.PublishingExtension
+import org.gradle.api.publish.maven.plugins.MavenPublishPlugin
 import org.gradle.api.tasks.TaskProvider
 
 /**
@@ -54,6 +57,49 @@ abstract class AbstractBasePlugin : Plugin<Project> {
 
     open fun registerTasks(project: Project) {
 
+        registerTaskMaybe(project, "printPlugins") { task ->
+            task.description = "Print a list of all plugins applied to this project"
+            task.group = HELP_GROUP
+            task.doLast {
+                project.plugins.forEach { plugin ->
+                    println("Plugin [${plugin}]")
+                }
+            }
+        }
+
+        registerTaskMaybe(project, "printRepositories") { task ->
+            task.description = "Print a list of all repositories configured to resolve dependencies for this project"
+            task.group = HELP_GROUP
+            task.doLast {
+                project.repositories.forEach { repository ->
+                    val repositoryUrl = if (repository is MavenArtifactRepository) {
+                        repository.url
+                    }
+                    else {
+                        null
+                    }
+                    println("Repository Name [${repository.name}] URL [$repositoryUrl]")
+                }
+            }
+        }
+
+        registerTaskMaybe(project, "printPublishingRepositories") { task ->
+            task.description = "Print a list of all repositories configured to publish artifacts for this project"
+            task.group = HELP_GROUP
+            task.doLast {
+                project.plugins.withType(MavenPublishPlugin::class.java) {
+                    project.extensions.getByType(PublishingExtension::class.java).repositories.forEach { repository ->
+
+                        val repositoryUrl = repository
+                            .takeIf { repository is MavenArtifactRepository }
+                            .let { it as MavenArtifactRepository }
+                            .url
+
+                        println("Repository Name [${repository.name}] URL [$repositoryUrl]")
+                    }
+                }
+            }
+        }
     }
 
     open fun configureBuild(project: Project) {

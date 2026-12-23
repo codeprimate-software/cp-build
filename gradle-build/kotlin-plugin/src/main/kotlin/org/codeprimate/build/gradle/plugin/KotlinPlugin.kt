@@ -18,17 +18,12 @@ package org.codeprimate.build.gradle.plugin
 import org.codeprimate.build.gradle.api.AbstractBasePlugin
 import org.codeprimate.build.gradle.api.logDebug
 import org.gradle.api.Project
-import org.gradle.api.artifacts.repositories.MavenArtifactRepository
 import org.gradle.api.plugins.JavaPlugin
 import org.gradle.api.plugins.JavaPluginExtension
 import org.gradle.api.plugins.JvmTestSuitePlugin
-import org.gradle.api.publish.PublishingExtension
-import org.gradle.api.publish.maven.plugins.MavenPublishPlugin
 import org.gradle.api.tasks.compile.JavaCompile
 import org.gradle.api.tasks.javadoc.Javadoc
 import org.gradle.jvm.toolchain.JavaLanguageVersion
-import org.gradle.kotlin.dsl.getByType
-import org.gradle.kotlin.dsl.withType
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.jetbrains.kotlin.gradle.dsl.kotlinExtension
 import org.jetbrains.kotlin.gradle.tasks.KotlinJvmCompile
@@ -91,53 +86,6 @@ class KotlinPlugin : AbstractBasePlugin() {
 
     private fun applySpotlessPlugin(project: Project) {
         applyPluginMaybe(project, SPOTLESS_PLUGIN_ID)
-    }
-
-    override fun registerTasks(project: Project) {
-
-        registerTaskMaybe(project, "printPlugins") { task ->
-            task.description = "Print a list of all plugins applied to this project"
-            task.group = HELP_GROUP
-            task.doLast {
-                project.plugins.forEach { plugin ->
-                    println("Plugin [${plugin}]")
-                }
-            }
-        }
-
-        registerTaskMaybe(project, "printRepositories") { task ->
-            task.description = "Print a list of all repositories configured to resolve dependencies for this project"
-            task.group = HELP_GROUP
-            task.doLast {
-                project.repositories.forEach { repository ->
-                    val repositoryUrl = if (repository is MavenArtifactRepository) {
-                        repository.url
-                    }
-                    else {
-                        null
-                    }
-                    println("Repository Name [${repository.name}] URL [$repositoryUrl]")
-                }
-            }
-        }
-
-        registerTaskMaybe(project, "printPublishingRepositories") { task ->
-            task.description = "Print a list of all repositories configured to publish artifacts for this project"
-            task.group = HELP_GROUP
-            task.doLast {
-                project.plugins.withType<MavenPublishPlugin> {
-                    project.extensions.getByType<PublishingExtension>().repositories.forEach { repository ->
-
-                        val repositoryUrl = repository
-                            .takeIf { repository is MavenArtifactRepository }
-                            .let { it as MavenArtifactRepository }
-                            .url
-
-                        println("Repository Name [${repository.name}] URL [$repositoryUrl]")
-                    }
-                }
-            }
-        }
     }
 
     override fun configureBuild(project: Project) {
