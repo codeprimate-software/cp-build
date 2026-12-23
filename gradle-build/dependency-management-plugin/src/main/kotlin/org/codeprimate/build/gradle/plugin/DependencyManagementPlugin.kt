@@ -45,7 +45,7 @@ class DependencyManagementPlugin : AbstractBasePlugin() {
             io.spring.gradle.dependencymanagement.DependencyManagementPlugin::class
 
         fun resolveCodeprimateBom(project: Project): String {
-            return CODEPRIMATE_BOM.plus("${MAVEN_COORDINATES_SEPARATOR}${project.version}")
+            return "$CODEPRIMATE_BOM${MAVEN_COORDINATES_SEPARATOR}${project.version}"
         }
     }
 
