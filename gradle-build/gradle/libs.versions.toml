@@ -19,6 +19,7 @@ spring-boot-gradle-plugin = { id = "org.springframework.boot", version.ref = "sp
 spring-dependency-management-plugin = { id = "io.spring.dependency-management", version.ref = "spring-dependency-management-plugin-version" }
 
 [libraries]
+assertj = { module = "org.assertj:assertj-core" }
 detekt-gradle-plugin = { module = "dev.detekt:dev.detekt.gradle.plugin", version.ref = "detekt-plugin-version" }
 dokka-gradle-plugin = { module = "org.jetbrains.dokka:org.jetbrains.dokka.gradle.plugin", version.ref = "dokka-plugin-version" }
 dokka-javadoc-gradle-plugin = { module = "org.jetbrains.dokka-javadoc:org.jetbrains.dokka-javadoc.gradle.plugin", version.ref = "dokka-plugin-version" }
