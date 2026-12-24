@@ -7,6 +7,7 @@ google-ksp-plugin-version = "2.3.16"
 gradle-publish-plugin-version = "2.2.1"
 jetbrains-kotlin-version = "2.4.21"
 maven-publish-plugin-version = "0.37.0"
+mockito-kotlin-version = "6.4.0"
 semver-version = "2.1.0"
 shadow-plugin-version = "9.6.1"
 spotless-plugin-version = "8.12.0"
@@ -27,6 +28,7 @@ jetbrains-kotlin-gradle-plugin = { module = "org.jetbrains.kotlin:kotlin-gradle-
 jetbrains-kotlin-spring-gradle-plugin = { module = "org.jetbrains.kotlin.plugin.spring:org.jetbrains.kotlin.plugin.spring.gradle.plugin", version.ref = "jetbrains-kotlin-version" }
 junit-platform-launcher = { module = "org.junit.platform:junit-platform-launcher" }
 maven-publish-plugin = { module = "com.vanniktech.maven.publish:com.vanniktech.maven.publish.gradle.plugin", version.ref = "maven-publish-plugin-version" }
+mockito-kotlin = { module = "org.mockito.kotlin:mockito-kotlin", version.ref = "mockito-kotlin-version" }
 semver = { module = "net.swiftzer.semver:semver", version.ref = "semver-version" }
 shadow-gradle-plugin = { module = "com.gradleup.shadow:com.gradleup.shadow.gradle.plugin", version.ref = "shadow-plugin-version" }
 spotless-gradle-plugin = { module = "com.diffplug.spotless:com.diffplug.spotless.gradle.plugin", version.ref = "spotless-plugin-version" }
