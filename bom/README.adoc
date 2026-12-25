@@ -1,6 +1,6 @@
 [[codprimate-bom]]
 = Codeprimate BOM
-:version: 4.0.0-SNAPSHOT
+:version: 4.0.0-RC2
 
 The Codeprimate BOM (Bill of Materials) is a Maven POM declaring a `dependencyManagement` block used to manage dependencies for JVM-based software projects.
 

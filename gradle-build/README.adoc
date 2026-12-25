@@ -1,6 +1,6 @@
 [[codprimate-gradle-build]]
 = Codeprimate Gradle Build
-:version: 4.0.0-SNAPSHOT
+:version: 4.0.0-RC2
 
 The Codeprimate Gradle Build project is the Gradle project for all Codeprimate software projects using Gradle to build and release Codeprimate software.
 
