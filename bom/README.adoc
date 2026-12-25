@@ -1,0 +1,53 @@
+[[codprimate-bom]]
+= Codeprimate bom
+:version: 4.0.0-SNAPSHOT
+
+The Codeprimate BOM (Bill of Materials) is a Maven POM declaring a `dependencyManagement` block used to manage dependencies for JVM-based software projects.
+
+[[codprimate-maven-build-features]]
+== Maven Build Features
+
+* Based on Java (JDK/JRE) `25`
+* Based on Kotlin `2.4.21`
+* Based on Apache Maven `3.9.16`
+* Dependency Management provided by Codeprimate BOM (this), Kotlin BOM, Spring Boot, Spring Cloud and Testcontainers BOM
+
+[[codprimate-maven-build-use]]
+== Use Maven Build
+
+.Declare Codeprimate BOM in Project Maven POM
+====
+[source,xml]
+[subs="verbatim,attributes"]
+----
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>com.example</groupId>
+  <artifactId>my-project</artifactId>
+  <version>1.0.0</version>
+
+  <name>My Project</name>
+  <description>Description of My Project</description>
+  <url>https://example.com</url>
+  <!-- build configuration -->
+
+  <dependencyManagement>
+    <dependencies>
+      <dependency>
+        <groupId>org.codeprimate.build</groupId>
+        <artifactId>bom</artifactId>
+        <version>{version}</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+    </dependencies>
+  </dependencyManagement>
+
+</project>
+----
+====

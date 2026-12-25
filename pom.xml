@@ -7,7 +7,7 @@
 
   <groupId>org.codeprimate.build</groupId>
   <artifactId>build-parent</artifactId>
-  <version>${revision}</version>
+  <version>4.0.0-SNAPSHOT</version>
   <packaging>pom</packaging>
 
   <name>Codeprimate Build</name>
@@ -28,7 +28,7 @@
         you may not use this file except in compliance with the License.
         You may obtain a copy of the License at
 
-        http://www.apache.org/licenses/LICENSE-2.0
+        https://www.apache.org/licenses/LICENSE-2.0
 
         Unless required by applicable law or agreed to in writing, software
         distributed under the License is distributed on an "AS IS" BASIS,
@@ -98,15 +98,17 @@
   </distributionManagement>
 
   <modules>
-    <module>cp-build-tools</module>
-    <module>gradle-build</module>
+    <module>bom</module>
     <module>maven-build</module>
+    <module>gradle-build</module>
+    <module>cp-build-tools</module>
     <module>starters</module>
   </modules>
 
   <properties>
     <java.version>25</java.version>
     <java-next.version>27</java-next.version>
+    <kotlin.version>2.4.21</kotlin.version>
     <central-publishing-maven-plugin.version>0.12.0</central-publishing-maven-plugin.version>
     <central-publishing-skip>false</central-publishing-skip>
     <flatten-maven-plugin.version>1.10.1</flatten-maven-plugin.version>
@@ -116,7 +118,6 @@
     <maven-enforcer-plugin.version>3.7.0</maven-enforcer-plugin.version>
     <maven-gpg-plugin.version>3.2.8</maven-gpg-plugin.version>
     <maven-release-plugin.version>3.3.1</maven-release-plugin.version>
-    <revision>4.0.0-SNAPSHOT</revision>
   </properties>
 
   <build>
