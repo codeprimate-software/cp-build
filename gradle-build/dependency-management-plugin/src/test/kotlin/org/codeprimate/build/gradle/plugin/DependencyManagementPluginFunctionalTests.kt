@@ -1,3 +1,18 @@
+/*
+ * Copyright 2011-Present Author or Authors.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 package org.codeprimate.build.gradle.plugin
 
 import org.assertj.core.api.Assertions.assertThat
@@ -48,7 +63,7 @@ class DependencyManagementPluginFunctionalTests : AbstractPluginTests() {
                     dependencies {
                         implementation("org.assertj:assertj-core")
                         implementation("com.github.ben-manes.caffeine:caffeine")
-                        implementation("io.github.resilience4j:resilience4j-core")
+                        implementation("com.google.guava:guava")
                         implementation("org.springframework.boot:spring-boot-starter-cache")
                     }
                 """.trimIndent())
@@ -60,7 +75,7 @@ class DependencyManagementPluginFunctionalTests : AbstractPluginTests() {
         assertThat(buildOutput).contains("org.jetbrains.kotlin:kotlin-stdlib:2.4.21")
         assertThat(buildOutput).contains("org.assertj:assertj-core -> 4.0.0-M1")
         assertThat(buildOutput).contains("com.github.ben-manes.caffeine:caffeine -> 3.3.1")
-        assertThat(buildOutput).contains("io.github.resilience4j:resilience4j-core FAILED")
+        assertThat(buildOutput).contains("com.google.guava:guava FAILED")
         assertThat(buildOutput).contains("org.springframework.boot:spring-boot-starter-cache -> 4.2.1")
     }
 

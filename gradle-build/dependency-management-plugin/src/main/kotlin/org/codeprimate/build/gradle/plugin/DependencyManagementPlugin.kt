@@ -37,7 +37,7 @@ class DependencyManagementPlugin : AbstractBasePlugin() {
 
     companion object {
 
-        const val CODEPRIMATE_BOM = "org.codeprimate.build:maven-build"
+        const val CODEPRIMATE_BOM = "org.codeprimate.build:bom"
         const val DEFAULT_ENFORCED_PLATFORM = false
         const val IMPLEMENTATION_CONFIGURATION_NAME = "implementation"
         const val JAVA_PLUGIN_ID = "java"
