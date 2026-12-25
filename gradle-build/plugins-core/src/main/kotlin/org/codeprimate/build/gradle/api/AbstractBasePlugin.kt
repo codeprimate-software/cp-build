@@ -91,7 +91,7 @@ abstract class AbstractBasePlugin : Plugin<Project> {
             task.group = HELP_GROUP
             task.doLast {
                 project.plugins.forEach { plugin ->
-                    println("Plugin [${plugin}]")
+                    println("Plugin [${plugin.javaClass.name}]")
                 }
             }
         }
