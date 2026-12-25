@@ -17,6 +17,7 @@ package org.codeprimate.build.gradle.plugin
 
 import org.codeprimate.build.gradle.api.AbstractBasePlugin
 import org.codeprimate.build.gradle.api.logDebug
+import org.gradle.api.Plugin
 import org.gradle.api.Project
 import org.gradle.api.plugins.JavaPlugin
 import org.gradle.api.plugins.JavaPluginExtension
@@ -28,6 +29,14 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.jetbrains.kotlin.gradle.dsl.kotlinExtension
 import org.jetbrains.kotlin.gradle.tasks.KotlinJvmCompile
 
+/**
+ * Gradle [Plugin] applying common conventions for developing software applications in Kotlin.
+ *
+ * @author John Blum
+ * @see AbstractBasePlugin
+ * @see JavaPlugin
+ * @since 4.0.0
+ */
 @Suppress("unused")
 class KotlinPlugin : AbstractBasePlugin() {
 
@@ -139,7 +148,7 @@ class KotlinPlugin : AbstractBasePlugin() {
             // val jvmToolchainVersion = configureKotlinJvmToolchain(project)
 
             project.tasks.named(COMPILE_KOTLIN_TASK_NAME, KotlinJvmCompile::class.java) {
-                val jvmTarget = JvmTarget.valueOf(jvmToolchainVersion)
+                val jvmTarget = JvmTarget.fromTarget(jvmToolchainVersion)
                 compilerOptions.jvmTarget.set(jvmTarget)
             }
         }
