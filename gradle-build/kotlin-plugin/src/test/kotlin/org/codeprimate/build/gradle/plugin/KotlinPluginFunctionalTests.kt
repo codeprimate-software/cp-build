@@ -54,7 +54,7 @@ class KotlinPluginFunctionalTests : AbstractPluginTests() {
                     }
 
                     application {
-                        mainClass = "com.example.HelloUser"
+                        mainClass = "com.example.HelloUserKt"
                     }
                 """.trimIndent())
             }
