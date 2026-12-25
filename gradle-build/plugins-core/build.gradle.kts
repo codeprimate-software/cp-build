@@ -1,5 +1,6 @@
 plugins {
     kotlin("jvm")
+    id("test-conventions")
 }
 
 description = "Abstract classes, Gradle API extensions and base Gradle Plugins encapsulating functionality common to all Codeprimate Build Gradle Plugins"
@@ -16,5 +17,4 @@ dependencies {
 
 tasks.test {
     jvmArgs("--add-opens=java.base/java.lang=ALL-UNNAMED")
-    useJUnitPlatform()
 }
