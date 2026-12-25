@@ -10,6 +10,7 @@ dependencies {
     compileOnly(gradleTestKit())
     implementation(platform(libs.spring.boot.dependencies))
     implementation(libs.assertj)
+    implementation(libs.semver)
     testImplementation(libs.spring.boot.starter.test)
     testImplementation(libs.mockito.kotlin)
     testRuntimeOnly(libs.junit.platform.launcher)
