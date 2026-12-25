@@ -19,6 +19,7 @@ import io.spring.gradle.dependencymanagement.dsl.DependencyManagementExtension
 import org.codeprimate.build.gradle.api.AbstractBasePlugin
 import org.gradle.api.Plugin
 import org.gradle.api.Project
+import org.gradle.api.artifacts.dsl.DependencyHandler
 import org.springframework.boot.gradle.plugin.SpringBootPlugin
 
 /**
@@ -27,6 +28,7 @@ import org.springframework.boot.gradle.plugin.SpringBootPlugin
  * @author John Blum
  * @see AbstractBasePlugin
  * @see SpringBootPlugin
+ * @see DependencyHandler
  * @see DependencyManagementExtension
  * @since 4.0.0
  */
@@ -36,8 +38,13 @@ class DependencyManagementPlugin : AbstractBasePlugin() {
     companion object {
 
         const val CODEPRIMATE_BOM = "org.codeprimate.build:maven-build"
+        const val DEFAULT_ENFORCED_PLATFORM = false
+        const val IMPLEMENTATION_CONFIGURATION_NAME = "implementation"
+        const val JAVA_PLUGIN_ID = "java"
         const val MAVEN_COORDINATES_SEPARATOR = ":"
         const val SPRING_DEPENDENCY_MANAGEMENT_PLUGIN_ID = "io.spring.dependency-management"
+
+        val JAVA_PLUGIN = org.gradle.api.plugins.JavaPlugin::class
 
         val SPRING_BOOT_BOM: String = SpringBootPlugin.BOM_COORDINATES
 
@@ -50,7 +57,12 @@ class DependencyManagementPlugin : AbstractBasePlugin() {
     }
 
     override fun applyPlugins(project: Project) {
+        applyJavaPlugin(project)
         applySpringDependencyManagementPlugin(project)
+    }
+
+    private fun applyJavaPlugin(project: Project) {
+        applyPluginMaybe(project, JAVA_PLUGIN)
     }
 
     private fun applySpringDependencyManagementPlugin(project: Project) {
@@ -74,11 +86,37 @@ class DependencyManagementPlugin : AbstractBasePlugin() {
             }
     }
 
+    internal fun configurePlatformDependency(
+        project: Project,
+        bomCoordinates: String,
+        configurationName: String = IMPLEMENTATION_CONFIGURATION_NAME,
+        enforced: Boolean = DEFAULT_ENFORCED_PLATFORM,
+    ) {
+        project.dependencies.addPlatform(configurationName, bomCoordinates, enforced)
+    }
+
     private fun configureCodeprimateDependencyManagement(project: Project) {
-        configureDependencyManagement(project, CODEPRIMATE_BOM)
+        // configureDependencyManagement(project, resolveCodeprimateBom(project))
+        configurePlatformDependency(project, resolveCodeprimateBom(project))
     }
 
     private fun configureSpringBootDependencyManagement(project: Project) {
         configureDependencyManagement(project, SPRING_BOOT_BOM)
+    }
+
+    fun DependencyHandler.addPlatform(
+        configurationName: String,
+        dependencyNotation: String,
+        enforced: Boolean = DEFAULT_ENFORCED_PLATFORM,
+    ) {
+
+        val dependency = if (enforced) {
+            enforcedPlatform(dependencyNotation)
+        }
+        else {
+            platform(dependencyNotation)
+        }
+
+        this.add(configurationName, dependency)
     }
 }
