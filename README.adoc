@@ -19,16 +19,68 @@ The Codeprimate Build project (or simply, "The Build"; `org.codeprimate.build:ma
 [[download]]
 == Download / Include
 
-.Maven
+.Maven BOM
 ====
 [source,xml]
 [subs="verbatim,attributes"]
 ----
-<dependency>
+<dependencyManagement>
+  <dependencies>
+    <dependency>
+      <groupId>org.codeprimate.build</groupId>
+      <artifactId>bom</artifactId>
+      <version>{version}</version>
+      <scope>import</scope>
+      <type>pom</type>
+    </dependency>
+  </dependencies>
+</dependencyManagement>
+----
+====
+
+.Maven Build
+====
+[source,xml]
+[subs="verbatim,attributes"]
+----
+<parent>
   <groupId>org.codeprimate.build</groupId>
   <artifactId>maven-build</artifactId>
   <version>{version}</version>
-</dependency>
+</parent>
+----
+====
+
+.Gradle Build using JetBrains Kotlin Gradle Plugin (KGP) and Codeprimate DependencyManagementPlugin
+====
+[source,kotlin]
+[subs="verbatim,attributes"]
+----
+plugins {
+    kotlin("jvm")
+    id("org.codeprimate.dependency-management-plugin") version "{version}"
+}
+
+descrption = "Gradle project using JetBrains Kotlin Gradle Plugin and Codeprimate DependencyManagementPlugin, which applies the Codeprimate BOM"
+
+// ...
+----
+====
+
+Or...
+
+.Gradle Build using Codeprimate KotlinPlugin
+====
+[source,kotlin]
+[subs="verbatim,attributes"]
+----
+plugins {
+    id("org.codeprimate.kotlin-plugin") version "{version}"
+}
+
+descrption = "Gradle project using Codeprimate's KotlinPlugin, which applies the Codeprimate DependencyManagementPlugin and Codeprimate BOM"
+
+// ...
 ----
 ====
 
