@@ -3,6 +3,7 @@ plugins {
     // id("maven-publish")
     id("java-gradle-plugin")
     id("publishing-conventions")
+    id("test-conventions")
     alias(libs.plugins.spring.boot.gradle.plugin) apply false
 }
 
@@ -14,6 +15,7 @@ dependencies {
     implementation(libs.spring.boot.gradle.plugin)
     implementation(libs.spring.dependency.management.plugin)
     testImplementation(libs.spring.boot.starter.test)
+    testRuntimeOnly(libs.junit.platform.launcher)
 }
 
 gradlePlugin {
@@ -28,8 +30,4 @@ gradlePlugin {
             tags = listOf("codeprimate", "dependency-management")
         }
     }
-}
-
-tasks.test {
-    useJUnitPlatform()
 }
