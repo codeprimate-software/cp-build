@@ -42,6 +42,8 @@ abstract class AbstractPluginTests {
         const val BUILD_FAILED = "BUILD FAILED"
         const val BUILD_GRADLE_KTS = "build.gradle.kts"
         const val BUILD_SUCCESSFUL = "BUILD SUCCESSFUL"
+        const val DEFAULT_BUILD_AND_FAIL = false
+        const val DEFAULT_DEBUG = true
         const val DEFAULT_JVM_TOOLCHAIN_VERSION = "25"
         const val DEFAULT_KOTLIN_VERSION = "2.4.21"
         const val DEFAULT_VERSION = "0.1.0-SNAPSHOT"
@@ -235,7 +237,10 @@ abstract class AbstractPluginTests {
             }
         }
 
-        fun build(fail: Boolean = false, buildCommandProcessor: (GradleCommand) -> Unit = {}): BuildResult {
+        fun build(
+            fail: Boolean = DEFAULT_BUILD_AND_FAIL,
+            buildCommandProcessor: (GradleCommand) -> Unit = {},
+        ): BuildResult {
 
             val buildGradleCommand = GradleCommand.build()
                 .withNoBuildCache()
@@ -249,7 +254,7 @@ abstract class AbstractPluginTests {
 
         fun dependencies(
             configurationName: String = GradleCommand.COMPILE_CLASSPATH_CONFIGURATION_NAME,
-            fail: Boolean = false,
+            fail: Boolean = DEFAULT_BUILD_AND_FAIL,
             dependenciesCommandProcessor: (GradleCommand) -> Unit = {},
         ): BuildResult {
 
@@ -263,9 +268,25 @@ abstract class AbstractPluginTests {
             return run(dependenciesGradleCommand, buildAndFail = fail)
         }
 
+        fun run(
+            applicationArguments: Array<String> = emptyArray(),
+            fail: Boolean = DEFAULT_BUILD_AND_FAIL,
+            runCommandProcessor: (GradleCommand) -> Unit = {},
+        ): BuildResult {
+
+            val runGradleCommand = GradleCommand.run(applicationArguments)
+                .withNoBuildCache()
+                .withNoConfigurationCache()
+                .withStacktrace()
+
+            runCommandProcessor.invoke(runGradleCommand)
+
+            return run(runGradleCommand, buildAndFail = fail)
+        }
+
         fun task(
             taskName: String,
-            fail: Boolean = false,
+            fail: Boolean = DEFAULT_BUILD_AND_FAIL,
             taskCommandProcessor: (GradleCommand) -> Unit = {},
         ): BuildResult {
 
@@ -282,8 +303,7 @@ abstract class AbstractPluginTests {
 
         internal fun run(
             gradleCommand: GradleCommand,
-            useEnvironment: Boolean = false,
-            buildAndFail: Boolean = false,
+            buildAndFail: Boolean = DEFAULT_BUILD_AND_FAIL,
             gradleRunnerProcessor: (GradleRunner) -> Unit = { },
         ): BuildResult {
 
@@ -314,6 +334,7 @@ abstract class AbstractPluginTests {
             const val CONFIGURATION_COMMAND_LINE_SWITCH = "--configuration"
             const val DEPENDENCIES_COMMAND_NAME = "dependencies"
             const val GRADLE_PATH_SEPARATOR = ":"
+            const val RUN_COMMAND_NAME = "run"
 
             fun build() = GradleCommand(BUILD_COMMAND_NAME)
 
@@ -321,6 +342,17 @@ abstract class AbstractPluginTests {
                 return GradleCommand(DEPENDENCIES_COMMAND_NAME)
                     .withArgument(CONFIGURATION_COMMAND_LINE_SWITCH)
                     .withArgument(configurationName)
+            }
+
+            fun run(applicationArguments: Array<String>): GradleCommand {
+
+                val gradleCommand = GradleCommand(RUN_COMMAND_NAME)
+
+                if (applicationArguments.isNotEmpty()) {
+                    val args = applicationArguments.joinToString(SINGLE_SPACE)
+                    gradleCommand.withArgument("--args=\"$args\"")
+                }
+                return gradleCommand
             }
 
             fun task(taskName: String = BUILD_COMMAND_NAME): GradleCommand {
