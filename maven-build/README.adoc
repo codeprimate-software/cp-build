@@ -1,6 +1,6 @@
 [[codprimate-maven-build]]
 = Codeprimate Maven Build
-:version: 4.0.0-RC2
+:version: 4.0.0-SNAPSHOT
 
 The Codeprimate Maven Build project is the Maven parent project for all Codeprimate software projects using Apache Maven to build and release Codeprimate software.
 
