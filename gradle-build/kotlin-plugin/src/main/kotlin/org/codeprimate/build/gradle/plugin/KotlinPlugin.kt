@@ -42,6 +42,7 @@ class KotlinPlugin : AbstractBasePlugin() {
 
     companion object {
 
+        const val ID = "org.codeprimate.kotlin-plugin"
         const val JETBRAINS_KOTLIN_JVM_PLUGIN_ID = "org.jetbrains.kotlin.jvm"
         const val JETBRAINS_KOTLIN_KAPT_PLUGIN_ID = "org.jetbrains.kotlin.kapt"
         const val COMPILE_KOTLIN_TASK_NAME = "compileKotlin"
