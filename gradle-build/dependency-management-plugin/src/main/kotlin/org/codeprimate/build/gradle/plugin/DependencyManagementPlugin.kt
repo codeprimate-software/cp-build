@@ -39,6 +39,7 @@ class DependencyManagementPlugin : AbstractBasePlugin() {
 
         const val CODEPRIMATE_BOM = "org.codeprimate.build:bom"
         const val DEFAULT_ENFORCED_PLATFORM = false
+        const val ID = "org.codeprimate.dependency-management-plugin"
         const val IMPLEMENTATION_CONFIGURATION_NAME = "implementation"
         const val JAVA_PLUGIN_ID = "java"
         const val MAVEN_COORDINATES_SEPARATOR = ":"
