@@ -18,6 +18,7 @@ package org.codeprimate.build.gradle.plugin
 import java.io.File
 import org.assertj.core.api.Assertions.assertThat
 import org.codeprimate.build.gradle.test.AbstractPluginTests
+import org.gradle.testfixtures.ProjectBuilder
 import org.junit.jupiter.api.Test
 
 /**
@@ -31,7 +32,7 @@ import org.junit.jupiter.api.Test
 class KotlinPluginFunctionalTests : AbstractPluginTests() {
 
     @Test
-    fun kotlinPluginAppliedBuildsAndRunsKotlinApplication() {
+    fun appliedKotlinPluginBuildsAndRunsKotlinApplication() {
 
         val testName = "kotlin-plugin-test"
 
@@ -79,6 +80,24 @@ class KotlinPluginFunctionalTests : AbstractPluginTests() {
 
         assertThat(buildOutput).isNotEmpty
         assertThat(buildOutput).contains("Hello $username")
+    }
+
+    @Test
+    fun kotlinPluginAppliesExpectedPlugins() {
+
+        val project = ProjectBuilder.builder().build()
+
+        project.pluginManager.apply(KotlinPlugin::class.java)
+
+        assertThat(project.pluginManager.hasPlugin(KotlinPlugin.ID)).isTrue
+        assertThat(project.pluginManager.hasPlugin(KotlinPlugin.JETBRAINS_KOTLIN_JVM_PLUGIN_ID)).isTrue
+        assertThat(project.pluginManager.hasPlugin(KotlinPlugin.JETBRAINS_KOTLIN_KAPT_PLUGIN_ID)).isFalse
+        assertThat(project.pluginManager.hasPlugin(KotlinPlugin.GOOGLE_KSP_PLUGIN_ID)).isTrue
+        assertThat(project.pluginManager.hasPlugin(DependencyManagementPlugin.ID)).isTrue
+        assertThat(project.pluginManager.hasPlugin(KotlinPlugin.DETEKT_PLUGIN_ID)).isTrue
+        assertThat(project.pluginManager.hasPlugin(KotlinPlugin.JACOCO_PLUGIN_ID)).isTrue
+        assertThat(project.pluginManager.hasPlugin(KotlinPlugin.JVM_TEST_SUITE_PLUGIN_ID)).isTrue
+        assertThat(project.pluginManager.hasPlugin(KotlinPlugin.SPOTLESS_PLUGIN_ID)).isTrue
     }
 
     private fun createKotlinApplication(
