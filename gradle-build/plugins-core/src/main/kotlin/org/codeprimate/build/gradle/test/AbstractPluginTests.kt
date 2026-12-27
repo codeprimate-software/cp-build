@@ -20,6 +20,8 @@ import java.util.Properties
 import java.util.Stack
 import net.swiftzer.semver.SemVer
 import org.assertj.core.api.Assertions.assertThat
+import org.gradle.api.Project
+import org.gradle.testfixtures.ProjectBuilder
 import org.gradle.testkit.runner.BuildResult
 import org.gradle.testkit.runner.GradleRunner
 
@@ -63,6 +65,12 @@ abstract class AbstractPluginTests {
             val version = System.getProperty("version", DEFAULT_VERSION)
             val semanticVersion = SemVer.parse(version)
             return SNAPSHOT_VERSION.equals(semanticVersion.preRelease, ignoreCase = true)
+        }
+
+        fun newProject(): Project {
+            return ProjectBuilder.builder()
+                .withProjectDir(CURRENT_WORKING_DIRECTORY)
+                .build()
         }
 
         fun buildscript(classpath: List<String> = emptyList()): String {
