@@ -21,6 +21,7 @@ import java.util.Stack
 import net.swiftzer.semver.SemVer
 import org.assertj.core.api.Assertions.assertThat
 import org.gradle.api.Project
+import org.gradle.internal.extensions.core.extra
 import org.gradle.testfixtures.ProjectBuilder
 import org.gradle.testkit.runner.BuildResult
 import org.gradle.testkit.runner.GradleRunner
@@ -138,6 +139,16 @@ abstract class AbstractPluginTests {
 
         fun resolveDirectory(directory: File?, defaultDirectorySupplier: () -> File): File {
             return directory ?: defaultDirectorySupplier()
+        }
+
+        fun Project.withProperties(properties: Properties): Project {
+
+            properties.stringPropertyNames().forEach { propertyName ->
+                val propertyValue = properties.getProperty(propertyName)
+                this.extra[propertyName] = propertyValue
+            }
+
+            return this
         }
     }
 
