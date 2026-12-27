@@ -18,7 +18,6 @@ package org.codeprimate.build.gradle.plugin
 import java.io.File
 import org.assertj.core.api.Assertions.assertThat
 import org.codeprimate.build.gradle.test.AbstractPluginTests
-import org.gradle.testfixtures.ProjectBuilder
 import org.junit.jupiter.api.Test
 
 /**
@@ -85,7 +84,7 @@ class KotlinPluginFunctionalTests : AbstractPluginTests() {
     @Test
     fun kotlinPluginAppliesExpectedPlugins() {
 
-        val project = ProjectBuilder.builder().build()
+        val project = newProject()
 
         project.withProperties(gradleProperties())
         project.pluginManager.apply(KotlinPlugin::class.java)
@@ -99,6 +98,41 @@ class KotlinPluginFunctionalTests : AbstractPluginTests() {
         assertThat(project.pluginManager.hasPlugin(KotlinPlugin.JACOCO_PLUGIN_ID)).isTrue
         assertThat(project.pluginManager.hasPlugin(KotlinPlugin.JVM_TEST_SUITE_PLUGIN_ID)).isTrue
         assertThat(project.pluginManager.hasPlugin(KotlinPlugin.SPOTLESS_PLUGIN_ID)).isTrue
+    }
+
+    @Test
+    fun kotlinPluginManagesDependencies() {
+
+        val testName = "kotlin-plugin-dependency-management-test"
+
+        val gradleProject = createGradleProject(testName)
+            .withDefaultSettingsGradle()
+            .withDefaultGradleProperties()
+            .withBuildGradle {
+                formatCode("""
+                    ${buildscript(true)}
+
+                    plugins {
+                        id("org.codeprimate.kotlin-plugin")
+                    }
+
+                    ${repositories(includeMavenLocal = true)}
+
+                    dependencies {
+                        implementation("org.ehcache:ehcache")
+                        implementation("org.jetbrains.kotlinx:kotlinx-io-core")
+                        implementation("org.springframework.boot:spring-boot-starter")
+                    }
+                """.trimIndent())
+            }
+
+        val buildResult = gradleProject.dependencies("compileClasspath")
+        val buildOutput = assertBuildSuccessful(buildResult)
+
+        assertThat(buildOutput).isNotEmpty
+        assertThat(buildOutput).contains("org.ehcache:ehcache -> 3.12.0")
+        assertThat(buildOutput).contains("org.jetbrains.kotlinx:kotlinx-io-core -> 0.9.3")
+        assertThat(buildOutput).contains("org.springframework.boot:spring-boot-starter -> 4.2.1")
     }
 
     private fun createKotlinApplication(
