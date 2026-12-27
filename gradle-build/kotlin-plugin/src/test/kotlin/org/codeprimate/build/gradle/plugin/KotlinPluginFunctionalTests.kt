@@ -87,6 +87,7 @@ class KotlinPluginFunctionalTests : AbstractPluginTests() {
 
         val project = ProjectBuilder.builder().build()
 
+        project.withProperties(gradleProperties())
         project.pluginManager.apply(KotlinPlugin::class.java)
 
         assertThat(project.pluginManager.hasPlugin(KotlinPlugin.ID)).isTrue
