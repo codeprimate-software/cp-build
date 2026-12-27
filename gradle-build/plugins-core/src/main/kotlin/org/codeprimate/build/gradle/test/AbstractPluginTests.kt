@@ -97,6 +97,22 @@ abstract class AbstractPluginTests {
             return codeFormatter.format(code)
         }
 
+
+        fun gradleProperties(): Properties {
+
+            val jvmToolchainVersion = System.getProperty("jvmToolchainVersion", DEFAULT_JVM_TOOLCHAIN_VERSION)
+            val kotlinVersion = System.getProperty("kotlinVersion", DEFAULT_KOTLIN_VERSION)
+            val version = System.getProperty("version", DEFAULT_VERSION)
+            val gradleProperties = Properties()
+
+            gradleProperties.setProperty("jvm-toolchain.version", jvmToolchainVersion)
+            gradleProperties.setProperty("kotlin.version", kotlinVersion)
+            gradleProperties.setProperty("kotlin.code.style", "official")
+            gradleProperties.setProperty("version", version)
+
+            return gradleProperties
+        }
+
         fun repositories(repositoryDeclarations: List<String> = emptyList()): String {
             return repositories(repositoryDeclarations, isSnapshotVersion())
         }
@@ -197,19 +213,12 @@ abstract class AbstractPluginTests {
 
         fun withDefaultGradleProperties(): GradleProject {
 
-            val jvmToolchainVersion = System.getProperty("jvmToolchainVersion", DEFAULT_JVM_TOOLCHAIN_VERSION)
-            val kotlinVersion = System.getProperty("kotlinVersion", DEFAULT_KOTLIN_VERSION)
-            val version = System.getProperty("version", DEFAULT_KOTLIN_VERSION)
-            val gradleProperties = Properties()
+            val gradleProperties = gradleProperties()
 
             gradleProperties.setProperty("org.gradle.caching", "false")
             gradleProperties.setProperty("org.gradle.configuration.cache", "false")
             gradleProperties.setProperty("org.gradle.jvmargs", "-Xmx2g")
             gradleProperties.setProperty("org.gradle.parallel", "false")
-            gradleProperties.setProperty("jvm-toolchain.version", jvmToolchainVersion)
-            gradleProperties.setProperty("kotlin.version", kotlinVersion)
-            gradleProperties.setProperty("kotlin.code.style", "official")
-            gradleProperties.setProperty("version", version)
 
             return withGradleProperties(gradleProperties)
         }
