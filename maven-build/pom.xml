@@ -101,6 +101,7 @@
   </scm>
 
   <properties>
+    <apache-commons-lang3.version>3.22.0</apache-commons-lang3.version>
     <asciidoctor-maven-plugin.version>3.2.0</asciidoctor-maven-plugin.version>
     <asciidoctorj-pdf.version>2.3.28</asciidoctorj-pdf.version>
     <changelog-start-date/>
@@ -422,6 +423,22 @@
         <skipTests>false</skipTests>
       </properties>
       <build>
+        <pluginManagement>
+          <plugins>
+            <plugin>
+              <groupId>org.apache.maven.plugins</groupId>
+              <artifactId>maven-changelog-plugin</artifactId>
+              <version>${maven-changelog-plugin.version}</version>
+              <dependencies>
+                <dependency>
+                  <groupId>org.apache.commons</groupId>
+                  <artifactId>commons-lang3</artifactId>
+                  <version>${apache-commons-lang3.version}</version>
+                </dependency>
+              </dependencies>
+            </plugin>
+          </plugins>
+        </pluginManagement>
         <plugins>
           <plugin>
             <groupId>org.apache.maven.plugins</groupId>
@@ -474,7 +491,6 @@
           <plugin>
             <groupId>org.apache.maven.plugins</groupId>
             <artifactId>maven-changelog-plugin</artifactId>
-            <version>${maven-changelog-plugin.version}</version>
             <reportSets>
               <reportSet>
                 <id>all-reports</id>
