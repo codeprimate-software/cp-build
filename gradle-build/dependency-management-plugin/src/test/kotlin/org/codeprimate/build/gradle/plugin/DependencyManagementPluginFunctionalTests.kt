@@ -72,7 +72,7 @@ class DependencyManagementPluginFunctionalTests : AbstractPluginTests() {
         val buildResult = gradleProject.dependencies()
         val buildOutput = assertBuildSuccessful(buildResult)
 
-        assertThat(buildOutput).contains("org.jetbrains.kotlin:kotlin-stdlib:2.4.21")
+        assertThat(buildOutput).contains("org.jetbrains.kotlin:kotlin-stdlib:2.5.0")
         assertThat(buildOutput).contains("org.assertj:assertj-core -> 4.0.0-M1")
         assertThat(buildOutput).contains("com.github.ben-manes.caffeine:caffeine -> 3.3.1")
         assertThat(buildOutput).contains("com.google.guava:guava FAILED")

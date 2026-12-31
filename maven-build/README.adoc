@@ -8,7 +8,7 @@ The Codeprimate Maven Build project is the Maven parent project for all Codeprim
 == Maven Build Features
 
 * Based on Java (JDK/JRE) `25`
-* Based on Kotlin `2.4.21`
+* Based on Kotlin `2.5.0`
 * Based on Apache Maven `3.10.3`
 * Dependency Management provided by Codeprimate BOM, Kotlin BOM, Spring Boot Dependencies, Spring Cloud Dependencies and Testcontainers BOM
 * Performs code analysis using Checkstyle, Jacoco, PMD and SpotBugs

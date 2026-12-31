@@ -16,7 +16,9 @@
 package org.codeprimate.build.gradle.plugin
 
 import io.spring.gradle.dependencymanagement.dsl.DependencyManagementExtension
+import io.spring.gradle.dependencymanagement.dsl.ImportsHandler
 import org.codeprimate.build.gradle.api.AbstractBasePlugin
+import org.gradle.api.Action
 import org.gradle.api.Plugin
 import org.gradle.api.Project
 import org.gradle.api.artifacts.dsl.DependencyHandler
@@ -80,11 +82,16 @@ class DependencyManagementPlugin : AbstractBasePlugin() {
     }
 
     internal fun configureDependencyManagement(project: Project, bomCoordinates: String) {
+
         project.extensions
             .findByType(DependencyManagementExtension::class.java)
-            ?.imports { importsHandler ->
-                importsHandler.mavenBom(bomCoordinates)
-            }
+            ?.imports(newImportsHandlerAction(bomCoordinates))
+    }
+
+    private fun newImportsHandlerAction(bomCoordinates: String): Action<ImportsHandler> {
+        return Action {
+            mavenBom(bomCoordinates)
+        }
     }
 
     internal fun configurePlatformDependency(

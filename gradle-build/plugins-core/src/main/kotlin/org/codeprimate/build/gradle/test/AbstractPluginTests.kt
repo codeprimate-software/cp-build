@@ -48,7 +48,7 @@ abstract class AbstractPluginTests {
         const val DEFAULT_BUILD_AND_FAIL = false
         const val DEFAULT_DEBUG = true
         const val DEFAULT_JVM_TOOLCHAIN_VERSION = "25"
-        const val DEFAULT_KOTLIN_VERSION = "2.4.21"
+        const val DEFAULT_KOTLIN_VERSION = "2.5.0"
         const val DEFAULT_VERSION = "0.1.0-SNAPSHOT"
         const val EMPTY_STRING = ""
         const val GRADLE_PROPERTIES = "gradle.properties"
