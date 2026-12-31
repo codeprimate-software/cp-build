@@ -102,8 +102,7 @@
 
   <properties>
     <apache-commons-lang3.version>3.22.0</apache-commons-lang3.version>
-    <!-- TODO: Upgrade to Asciidoctor Maven Plugin 3.3.0 -->
-    <asciidoctor-maven-plugin.version>3.2.0</asciidoctor-maven-plugin.version>
+    <asciidoctor-maven-plugin.version>3.3.0</asciidoctor-maven-plugin.version>
     <asciidoctorj-pdf.version>2.3.28</asciidoctorj-pdf.version>
     <changelog-start-date/>
     <changelog-end-date/>
