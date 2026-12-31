@@ -102,6 +102,7 @@
 
   <properties>
     <apache-commons-lang3.version>3.22.0</apache-commons-lang3.version>
+    <!-- TODO: Upgrade to Asciidoctor Maven Plugin 3.3.0 -->
     <asciidoctor-maven-plugin.version>3.2.0</asciidoctor-maven-plugin.version>
     <asciidoctorj-pdf.version>2.3.28</asciidoctorj-pdf.version>
     <changelog-start-date/>
@@ -124,10 +125,12 @@
     <maven-jxr-plugin.version>3.6.0</maven-jxr-plugin.version>
     <maven-pmd-plugin.version>3.28.0</maven-pmd-plugin.version>
     <maven-site-plugin.version>4.0.0-M16</maven-site-plugin.version>
+    <!-- TODO: Upgrade to Maven Source Plugin 3.5.0 -->
     <maven-source-plugin.version>3.4.0</maven-source-plugin.version>
     <maven-surefire-plugin.version>3.7.0</maven-surefire-plugin.version>
     <maven-surefire-report-plugin.version>3.7.0</maven-surefire-report-plugin.version>
     <maven-toolchains-plugin.version>3.3.0</maven-toolchains-plugin.version>
+    <!-- TODO: Upgrade to Maven Wrapper 3.4.0 -->
     <maven-wrapper-plugin.version>3.3.4</maven-wrapper-plugin.version>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <spotbugs-maven-plugin.version>4.10.5.0</spotbugs-maven-plugin.version>
