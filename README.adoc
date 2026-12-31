@@ -2,7 +2,7 @@
 = Codeprimate Build
 :version: 4.0.0-SNAPSHOT
 
-The Codeprimate Build project (or simply, "The Build"; `org.codeprimate.build:maven-build`) is a Maven project using Apache Maven to build and release all Codeprimate software.
+The Codeprimate Build project (or simply, "The Build") is a Maven project using Apache Maven to build and release all Codeprimate software.
 
 [[requirements]]
 == Requirements
