@@ -1,7 +1,7 @@
 # Codeprimate Build Gradle Plugin Dependency Declarations
 
 [versions]
-detekt-plugin-version = "2.0.0-alpha.7"
+detekt-plugin-version = "2.0.0-alpha.7" # 2.0.0-alpha.8 -> Kotlin 2.5.0
 dokka-plugin-version = "2.3.1"
 google-ksp-plugin-version = "2.3.16"
 gradle-publish-plugin-version = "2.2.1"
